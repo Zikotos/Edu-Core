@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23B6F45A' stroke='%23171717' stroke-width='3'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='19' text-anchor='middle' fill='%23171717'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2728%27 height=%2728%27 rx=%278%27 fill=%27%231D1D1F%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27%3EE%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#FFFDF2">
 <title>EduCore — Your learning, finally smarter</title>
 <meta name="claude:search" content="EduCore is a study platform landing page with a working student app. Upload lessons, ask a tutor, practice with flashcards, quizzes and timed exams, plan study time and see analytics. Neo-brutalist look: warm paper, black outlines, lime accents, hard offset shadows.">
@@ -174,6 +174,421 @@ aside button.on,aside button.on:hover{background:transparent;border-color:transp
 html.fading *{transition:background-color .5s,color .5s,border-color .5s!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style id="apple-macos-restyle">
+:root{
+ --edu-bg:#FFFFFF;--edu-card:#FFFFFF;--edu-ink:#1D1D1F;--edu-muted:#6E6E73;
+ --edu-soft:#F5F5F7;--edu-line:#1D1D1F17;--edu-glass:#FFFFFFB8;
+ --edu-shadow:0 24px 60px -28px #0003;--edu-small-shadow:0 8px 24px -14px #0003;
+ --edu-ease:cubic-bezier(.22,1,.36,1);
+ --bg:var(--edu-bg);--card:var(--edu-card);--ink:var(--edu-ink);--mute:var(--edu-muted);
+ --soft:var(--edu-soft);--lime:var(--edu-soft);--coral:var(--edu-soft);--mint:var(--edu-soft);--yel:var(--edu-soft);
+ --dot:transparent;--shadow:transparent;--dash:var(--edu-line);
+ color-scheme:light;
+}
+:root[data-theme="dark"]{
+ --edu-bg:#111113;--edu-card:#2A2A2E;--edu-ink:#F5F5F7;--edu-muted:#A1A1A6;
+ --edu-soft:#2A2A2E;--edu-line:#FFFFFF1C;--edu-glass:#1C1C1FB8;
+ --bg:var(--edu-bg);--card:var(--edu-card);--ink:var(--edu-ink);--mute:var(--edu-muted);
+ --soft:var(--edu-soft);--lime:var(--edu-soft);--coral:var(--edu-soft);--mint:var(--edu-soft);--yel:var(--edu-soft);
+ color-scheme:dark;
+}
+html{background:var(--edu-bg)!important;scroll-behavior:smooth;scroll-padding-top:112px}
+body{
+ margin:0!important;background:var(--edu-bg)!important;color:var(--edu-ink)!important;
+ background-image:none!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ font-weight:400;line-height:1.55;letter-spacing:-.01em;isolation:isolate;
+}
+body::before{
+ content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 25% 30%,#B9D6FF 0%,transparent 42%),
+            radial-gradient(ellipse at 72% 65%,#E4D4FF 0%,transparent 43%);
+ filter:blur(90px) saturate(1.6);opacity:.38;
+ animation:eduGlow 24s var(--edu-ease) infinite alternate;
+}
+:root[data-theme="dark"] body::before{opacity:.22}
+@keyframes eduGlow{from{transform:translate3d(-1.5%,0,0) scale(1)}to{transform:translate3d(1.5%,2%,0) scale(1.06)}}
+*,*::before,*:after{box-sizing:border-box}
+h1,h2,h3,h4{color:var(--edu-ink)!important;letter-spacing:-.045em!important}
+p,small,footer,.muted,.lbl{color:var(--edu-muted)}
+:focus-visible{outline:3px solid #0071E3!important;outline-offset:3px!important}
+
+/* Correct the old pastel utility classes: they must not force black text in dark mode. */
+.mint,.coral,.yel,.lime,.btn.p,.float,.badge.lime,aside button.on,h1 mark,.logo i,
+.chip.lime,.chip.yel,.chip.mint,.chip.coral{
+ --ink:var(--edu-ink)!important;--mute:var(--edu-muted)!important;--card:var(--edu-card)!important;
+ color:var(--edu-ink)!important;background:var(--edu-soft)!important;
+}
+.mint h1,.mint h2,.mint h3,.mint p,.coral h1,.coral h2,.coral h3,.coral p,
+.yel h1,.yel h2,.yel h3,.yel p,.lime h1,.lime h2,.lime h3,.lime p,
+#land .card h3,#land .card p{color:var(--edu-ink)!important}
+h1 mark{display:inline!important;transform:none!important;border:1px solid var(--edu-line)!important;
+ box-shadow:none!important;border-radius:12px!important;padding:.02em .16em!important}
+
+/* Navigation, spacing and headline positioning */
+nav.top{
+ position:sticky!important;top:0!important;z-index:50!important;
+ background:var(--edu-glass)!important;border:0!important;border-bottom:1px solid var(--edu-line)!important;
+ backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);
+ box-shadow:var(--edu-small-shadow)!important;
+}
+.links{align-items:center;gap:clamp(12px,2vw,24px)}
+.links button{color:var(--edu-ink)!important;border:0!important;background:transparent!important;
+ border-radius:999px!important;padding:9px 14px!important;box-shadow:none!important}
+.links button:hover{background:var(--edu-soft)!important;text-decoration:none!important}
+.hero{padding-top:clamp(52px,7vh,84px)!important}
+#features{scroll-margin-top:116px!important;padding-top:18px!important}
+#features h2{
+ max-width:100%;font-size:clamp(25px,2.65vw,36px)!important;line-height:1.15!important;
+ white-space:nowrap;overflow:visible;overflow-wrap:normal!important;
+}
+@media(max-width:760px){
+ #features h2{white-space:normal!important;font-size:clamp(27px,6vw,36px)!important}
+}
+
+/* Surfaces and controls */
+.card{
+ background:var(--edu-card)!important;color:var(--edu-ink)!important;
+ border:1px solid var(--edu-line)!important;border-radius:28px!important;
+ box-shadow:var(--edu-shadow)!important;
+ transition:transform .4s var(--edu-ease),box-shadow .4s var(--edu-ease),border-color .3s var(--edu-ease);
+}
+.card:hover{box-shadow:var(--edu-shadow)!important}
+#land .card{border-radius:28px!important}
+.btn,button.btn{
+ color:var(--edu-ink)!important;background:var(--edu-card)!important;
+ border:1px solid var(--edu-line)!important;border-radius:999px!important;
+ box-shadow:var(--edu-small-shadow)!important;
+ transition:transform .28s var(--edu-ease),background .25s var(--edu-ease),color .25s var(--edu-ease),box-shadow .25s var(--edu-ease);
+}
+.btn.p,.btn.lime,.btn.coral,.btn.yel,.btn.red{color:var(--edu-ink)!important;background:var(--edu-soft)!important}
+.btn:hover:not(:disabled){transform:translateY(-3px);background:var(--edu-ink)!important;color:var(--edu-bg)!important}
+.btn:active:not(:disabled){transform:scale(.96)}
+input,select,textarea,.field{
+ color:var(--edu-ink)!important;background:var(--edu-card)!important;
+ border:1px solid var(--edu-line)!important;border-radius:16px!important;box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder{color:var(--edu-muted)!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:3px solid #0071E3!important;outline-offset:3px!important}
+.drop{background:var(--edu-glass)!important;border:1px dashed var(--edu-line)!important;border-radius:24px!important}
+.opt,.qnav button,.tabs button,.chips button,.themes>div,.fc span.face{
+ color:var(--edu-ink)!important;background:var(--edu-card)!important;border:1px solid var(--edu-line)!important;
+ border-radius:16px!important;box-shadow:var(--edu-small-shadow)!important;
+}
+.opt:hover:not(:disabled){background:var(--edu-soft)!important}
+.opt.sel,.opt.ok,.opt.no,.qnav button.done,.qnav button.flag,.tabs button.on,.chips button.on,.themes button.on{
+ background:var(--edu-soft)!important;color:var(--edu-ink)!important;
+}
+aside{
+ background:var(--edu-glass)!important;border-inline-end:1px solid var(--edu-line)!important;
+ backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);
+}
+aside button{border:1px solid transparent!important;border-radius:999px!important;color:var(--edu-muted)!important;
+ box-shadow:none!important;transition:background .25s,color .25s,transform .25s}
+aside button:hover{background:var(--edu-soft)!important;color:var(--edu-ink)!important}
+aside button.on{background:var(--edu-ink)!important;color:var(--edu-bg)!important;border-color:transparent!important}
+.row{border-bottom:1px solid var(--edu-line)!important}
+.badge,.chip,.chips button,.float{border-radius:999px!important}
+#toast{background:var(--edu-glass)!important;color:var(--edu-ink)!important;
+ border:1px solid var(--edu-line)!important;border-radius:999px!important;box-shadow:var(--edu-small-shadow)!important;
+ backdrop-filter:blur(22px) saturate(1.8)}
+footer{border-top:1px solid var(--edu-line)!important}
+dialog{
+ color:var(--edu-ink)!important;background:var(--edu-glass)!important;border:1px solid var(--edu-line)!important;
+ border-radius:28px!important;box-shadow:var(--edu-shadow)!important;
+ backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);
+}
+dialog::backdrop{background:#11111380!important;backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}
+dialog button{color:var(--edu-ink)!important}
+img{transition:transform .5s var(--edu-ease)}
+button{cursor:pointer}
+@media(max-width:800px){
+ body.in #app{grid-template-columns:1fr!important}
+ aside{position:sticky!important;top:0!important;height:auto!important;z-index:40!important;
+  border-inline-end:0!important;border-bottom:1px solid var(--edu-line)!important}
+ main{padding:18px!important}
+ .hero{padding-top:42px!important}
+ #features h2{white-space:normal!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+ transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+
+
+<style id="educore-layout-and-brand-finish">
+/* Give the application canvas room to breathe instead of leaving half the screen unused. */
+body.in #app{grid-template-columns:240px minmax(0,1fr)!important}
+body.in main{width:100%!important;max-width:none!important;padding:clamp(22px,3.2vw,56px)!important}
+body.in main>.view{width:100%;max-width:1600px;margin:0 auto}
+body.in main>.view:has(.card.form){
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-content:start;align-items:start;gap:22px;
+}
+body.in main>.view:has(.card.form)>h2{grid-column:1/-1;margin:0 0 2px!important}
+body.in main>.view:has(.card.form)>.card{width:100%!important;max-width:none!important;margin:0!important}
+body.in main>.view:has(.card.form)>.card.form{grid-column:1/-1}
+body.in main>.view:has(.card.form)>.card.form{
+ display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1.4fr) minmax(180px,1fr);
+ align-items:end;gap:18px;padding:24px!important
+}
+body.in main>.view:has(.card.form)>.card.form>*{min-width:0}
+body.in main>.view:has(.card.form)>.card:nth-of-type(2),
+body.in main>.view:has(.card.form)>.card:nth-of-type(3){min-height:210px}
+body.in main>.view:has(.card.form)>.card:nth-of-type(2) .acts{display:flex;flex-wrap:wrap;gap:10px}
+body.in main>.view:has(.card.form)>.card:nth-of-type(3){display:flex;flex-direction:column;align-items:flex-start}
+body.in main>.view:has(.card.form)>.card:nth-of-type(3) p{margin:12px 0 18px}
+body.in .logo i{
+ background:#1D1D1F!important;color:#FFFFFF!important;border:1px solid #1D1D1F!important;
+}
+:root[data-theme="dark"] body.in .logo i{background:#F5F5F7!important;color:#1D1D1F!important;border-color:#F5F5F7!important}
+@media(max-width:900px){
+ body.in main>.view:has(.card.form){grid-template-columns:minmax(0,1fr)}
+ body.in main>.view:has(.card.form)>h2,
+ body.in main>.view:has(.card.form)>.card.form{grid-column:1}
+ body.in main>.view:has(.card.form)>.card.form{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ body.in main{padding:18px!important}
+ body.in #app{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+
+
+<style id="educore-full-width-page-layouts">
+/* My Subjects: keep the subject cards grouped on the left and make the add form
+   a substantial right-hand panel instead of a thin strip underneath. */
+body.in main>.view:has(>form[data-f="subject"]){
+ display:grid!important;
+ grid-template-columns:minmax(0,1.55fr) minmax(320px,.9fr)!important;
+ column-gap:24px!important;row-gap:22px!important;align-content:start;
+}
+body.in main>.view:has(>form[data-f="subject"])>h2{grid-column:1/-1!important}
+body.in main>.view:has(>form[data-f="subject"])>.grid{
+ grid-column:1!important;grid-row:2!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-content:start;gap:18px!important;
+}
+body.in main>.view:has(>form[data-f="subject"])>form[data-f="subject"]{
+ grid-column:2!important;grid-row:2!important;
+ align-self:stretch;min-height:100%;height:100%;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ align-items:stretch!important;gap:18px!important;padding:28px!important;
+}
+body.in main>.view:has(>form[data-f="subject"])>form[data-f="subject"] label{flex:0 0 auto!important}
+body.in main>.view:has(>form[data-f="subject"])>form[data-f="subject"] input{min-height:54px}
+body.in main>.view:has(>form[data-f="subject"])>form[data-f="subject"] button{width:100%;min-height:52px;margin-top:4px}
+
+/* Study Planner: use a balanced two-column dashboard. The first row contains
+   sessions and exams; the second row contains the two creation forms. */
+body.in main>.view:has(form[data-f="session"])>.grid.g2{
+ width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:22px!important;align-items:stretch!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form{
+ width:100%!important;max-width:none!important;min-width:0;
+ align-self:stretch;align-content:start;padding:26px!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="session"]{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:end;gap:14px!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="session"]>label:first-child{grid-column:1/-1!important}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="examDate"]{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr)) auto!important;
+ align-items:end;gap:14px!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form button{min-height:48px;white-space:nowrap}
+
+/* Flashcards: put the study area and the new-card form side by side.
+   Existing deck controls remain in the left column; the editor occupies the right. */
+body.in main>.view:has(form[data-f="card"]){
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(420px,1fr)!important;
+ column-gap:24px!important;row-gap:18px!important;align-content:start;
+}
+body.in main>.view:has(form[data-f="card"])>h2,
+body.in main>.view:has(form[data-f="card"])>.chips{grid-column:1/-1!important}
+body.in main>.view:has(form[data-f="card"])>form[data-f="card"]{
+ grid-column:2!important;grid-row:3/span 8!important;
+ width:100%!important;max-width:none!important;min-width:0;
+ align-self:start;display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:16px!important;padding:28px!important;
+}
+body.in main>.view:has(form[data-f="card"])>form[data-f="card"]>h3{grid-column:1/-1!important}
+body.in main>.view:has(form[data-f="card"])>form[data-f="card"]>label{min-width:0!important}
+body.in main>.view:has(form[data-f="card"])>form[data-f="card"]>button{grid-column:1/-1!important;min-height:50px}
+body.in main>.view:has(form[data-f="card"])>form[data-f="card"] input{min-height:52px}
+
+/* Avoid cramped columns on tablets and phones. */
+@media(max-width:1050px){
+ body.in main>.view:has(>form[data-f="subject"]){
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ body.in main>.view:has(>form[data-f="subject"])>.grid,
+ body.in main>.view:has(>form[data-f="subject"])>form[data-f="subject"]{
+  grid-column:1!important;grid-row:auto!important;
+ }
+ body.in main>.view:has(>form[data-f="subject"])>form[data-f="subject"]{height:auto;min-height:0}
+ body.in main>.view:has(form[data-f="card"]){
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ body.in main>.view:has(form[data-f="card"])>form[data-f="card"]{
+  grid-column:1!important;grid-row:auto!important;
+ }
+}
+@media(max-width:760px){
+ body.in main>.view:has(form[data-f="session"])>.grid.g2{grid-template-columns:minmax(0,1fr)!important}
+ body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="session"]{
+  grid-template-columns:minmax(0,1fr)!important
+ }
+ body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="session"]>label:first-child{grid-column:1!important}
+ body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="examDate"]{
+  grid-template-columns:minmax(0,1fr)!important
+ }
+ body.in main>.view:has(>form[data-f="subject"])>.grid{grid-template-columns:minmax(0,1fr)!important}
+ body.in main>.view:has(form[data-f="card"])>form[data-f="card"]{grid-template-columns:minmax(0,1fr)!important}
+ body.in main>.view:has(form[data-f="card"])>form[data-f="card"]>h3,
+ body.in main>.view:has(form[data-f="card"])>form[data-f="card"]>button{grid-column:1!important}
+}
+</style>
+
+
+<style id="educore-study-planner-overlap-fix">
+/* The planner was inheriting a narrow max-width from the generic view.
+   Give this page the full content canvas first. */
+body.in main>.view:has(form[data-f="session"]){
+ width:100%!important;max-width:none!important;margin-inline:0!important;
+ display:block!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2{
+ width:100%!important;max-width:none!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ gap:22px!important;align-items:stretch!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>div.card{
+ min-width:0!important;width:100%!important;max-width:none!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form.card{
+ min-width:0!important;width:100%!important;max-width:none!important;
+ display:grid!important;align-content:start!important;align-items:end!important;
+ gap:14px!important;padding:26px!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="session"]{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="session"]>label:first-child{
+ grid-column:1/-1!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="examDate"]{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form.card label{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:7px!important;min-width:0!important;width:100%!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form.card input,
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form.card select{
+ display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:52px!important;min-height:52px!important;
+}
+body.in main>.view:has(form[data-f="session"])>.grid.g2>form.card>button{
+ width:100%!important;min-width:0!important;min-height:52px!important;
+ align-self:end!important;white-space:normal!important;
+}
+@media(max-width:1050px){
+ body.in main>.view:has(form[data-f="session"])>.grid.g2{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
+@media(max-width:680px){
+ body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="session"],
+ body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="examDate"]{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ body.in main>.view:has(form[data-f="session"])>.grid.g2>form[data-f="session"]>label:first-child{
+  grid-column:1!important;
+ }
+}
+</style>
+
+
+<style id="educore-study-planner-definitive-fix">
+/* The actual planner markup has ONE .grid.g2 containing four direct children:
+   sessions card, exams card, session form, exam form. Lay those children out
+   explicitly; do not try to select forms as children of nested cards. */
+body.in main#view{width:100%!important;max-width:none!important}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"]){
+ width:100%!important;max-width:none!important;margin:0!important;
+}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2{
+ width:100%!important;max-width:none!important;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:22px!important;align-items:stretch!important;
+}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>div.card{
+ width:100%!important;min-width:0!important;max-width:none!important;
+}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="session"],
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="examDate"]{
+ grid-column:1/-1!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ margin:0!important;padding:26px!important;
+ display:grid!important;align-items:end!important;gap:16px!important;
+}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="session"]{
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="session"]>label:first-child{
+ grid-column:1/-1!important;
+}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="examDate"]{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(160px,.55fr)!important;
+}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form.card label{
+ display:flex!important;flex:initial!important;flex-direction:column!important;
+ align-items:stretch!important;gap:7px!important;width:100%!important;
+ min-width:0!important;margin:0!important;
+}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form.card .field,
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form.card input,
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form.card select{
+ display:block!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ height:52px!important;min-height:52px!important;
+}
+body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form.card>button{
+ display:block!important;width:100%!important;min-width:0!important;
+ min-height:52px!important;align-self:end!important;margin:0!important;
+ white-space:normal!important;
+}
+@media(max-width:850px){
+ body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="session"],
+ body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="examDate"]{
+  grid-column:1!important;
+ }
+ body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="session"]{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="session"]>label:first-child{
+  grid-column:1/-1!important;
+ }
+}
+@media(max-width:560px){
+ body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="session"],
+ body.in main#view>.view:has(.grid.g2 > form[data-f="session"])>.grid.g2>form[data-f="examDate"]{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
+</style>
+
 </head>
 <body>
 <div id="land"></div>
@@ -678,7 +1093,7 @@ const A={
  wipe:()=>{S={...empty(S),name:me.name};resetUi();save();refresh()}, restore:()=>{const{theme}=S;S={...seed(),theme,name:me.name};resetUi();save();refresh()}
 };
 function resetUi(){if(ctl)ctl.abort();ui={...ui,quiz:null,qsub:'',csub:'',dsub:'',card:null,extra:false,armed:'',exq:0}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('[data-a]'):null;if(b&&!b.disabled){const action=A[b.dataset.a];if(typeof action==='function')action(b.dataset.v)}});
 document.addEventListener('input',e=>{const k=e.target.dataset.i,v=e.target.value;
  if(k==='dq'){ui.dq=v;$('#docList').innerHTML=docList()}
  if(k==='fill'){if(cur==='Quiz Center')ui.quiz.v=v;else{S.exam.ans[ui.exq]=v;save()}}});
