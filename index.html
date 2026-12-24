@@ -1133,5 +1133,9 @@ setInterval(()=>{if(!document.body.classList.contains('in')||document.hidden||Da
 apply();landing();dbReady.then(()=>{if(document.body.classList.contains('in'))render()});
 setInterval(()=>{if(me&&!signedIn())logout()},60000);
 </script>
+<style>
+h1 mark{display:block;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:inherit!important}
+h1:has(mark){line-height:1.12!important}
+</style>
 </body>
 </html>
