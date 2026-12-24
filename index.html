@@ -1137,5 +1137,12 @@ setInterval(()=>{if(me&&!signedIn())logout()},60000);
 h1 mark{display:block;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:inherit!important}
 h1:has(mark){line-height:1.12!important}
 </style>
+<style>/*mobile-fix*/
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+img,video,canvas,iframe{max-width:100%}
+@media(max-width:900px),(max-height:500px){
+h1,h2,h3,h4,p,li{overflow-wrap:break-word}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important;max-width:100%}
+}</style>
 </body>
 </html>
